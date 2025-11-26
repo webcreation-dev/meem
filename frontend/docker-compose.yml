@@ -1,0 +1,9 @@
+version: "4.30"
+
+services:
+  nextapp:
+    container_name: meemapp
+    image: meemapp
+    build: .
+    ports:
+      - "3010:3000"

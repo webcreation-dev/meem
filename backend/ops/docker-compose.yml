@@ -1,0 +1,44 @@
+version: "3.5"
+services:
+
+  api:
+    build:
+      context: ../
+      dockerfile: ops/Dockerfile
+    ports:
+      - 6061:3000
+    container_name: meemeau-api
+    volumes:
+      - meemeauassets:/opt/app/src/files
+    environment:
+      - REDIS_BASE_URL=redis://meemeauredis_db
+    depends_on:
+      - meemeaupostgresdb
+      - meemeauredis_db
+    restart: always
+
+  meemeaupostgresdb:
+    image: postgres:13
+    container_name: meemeaupostgresdb
+    environment:
+      POSTGRES_PASSWORD: "postgres4cadi"
+      POSTGRES_DB: meem-eau
+    volumes:
+      - meemeaudb:/var/lib/postgresql/data
+    restart: always
+
+  meemeauredis_db:
+    image: redis:alpine
+    container_name: meemeau_redis
+    volumes:
+      - /data
+    restart: always
+
+volumes:
+  meemeaudb:
+  meemeauassets:
+
+networks:
+  default:
+    name: meemeau
+    external: true

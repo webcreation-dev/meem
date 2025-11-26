@@ -1,0 +1,75 @@
+curl  -X POST \
+  'http://10.71.1.11:8081/restapi/' \
+  --header 'Uxp-Service: BJ/GOV/DEI/test-ePasseport/auth/v1' \
+  --header 'Uxp-Client: BJ/GOV/PNS/PRE-PROD-PORTAIL' \
+  --header 'Cookie: cookiesession1=678B2878A940928DB7B66AD680A6F455' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'client_id=OPENSI' \
+  --data-urlencode 'username=OPENSI' \
+  --data-urlencode 'password=password' \
+  --data-urlencode 'grant_type=password' \
+  --data-urlencode 'client_secret=ZoUqNFd34g7OE4WxYgjacCeiPPprRocv'
+
+
+
+curl -X POST \
+  'http://10.71.1.11:8081/restapi/create' \
+  --header 'Uxp-Client: BJ/GOV/PNS/PRE-PROD-PORTAIL' \
+  --header 'Uxp-Service: BJ/GOV/DEI/test-ePasseport/pre-enrolment/v1' \
+  --header 'Cookie: cookiesession1=678B2878A940928DB7B66AD680A6F455' \
+  --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI2cVJiM3RsSFBhTl9ObVdQcjZmMWhZcm1oQmdDRGpCRHA3Um9rTUl4T3V3In0.eyJleHAiOjIwMzkxNzQ2NDIsImlhdCI6MTcyMzgxNDY0MiwianRpIjoiYzU1NTc2YTMtODc5MS00NjNjLWI3ODQtYThhNDYyNDEyOGRiIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmJlbi1pbnQubG9jYWwvcmVhbG1zL0JFTklOLVNFIiwic3ViIjoiOGI3NGI4NzgtZmI0Yi00YjI0LWFkODQtOGJkMDExMjhkMjQ1IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiT1BFTlNJIiwic2Vzc2lvbl9zdGF0ZSI6IjYzYzc5YWFjLWRhYjQtNGJkZi04YzkxLTY4MDYyNjJjZWFhMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJTRV9BUFBfVFJBQ0tJTkciXX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCBzaW0uc3R1YiIsInNpZCI6IjYzYzc5YWFjLWRhYjQtNGJkZi04YzkxLTY4MDYyNjJjZWFhMSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicHJlZmVycmVkX3VzZXJuYW1lIjoib3BlbnNpIn0.YAHQE2zKtQcVf5acrcYvryaleI-XC3ykZ6VIRqvRkeoZHELUhoK32t9ciUGWVjqlqJguQoNiw-NFmOR0SvDFM_bgzcxYqeTZLB1JgRpEBIpjAffkVgsY8zCDbyCmH4kkrRnNNE0Ooa9CpIBW7G6UkeHQoEUen_GUPIyf5emUh9CkZ5xVecgOGQkyd0AX-_afd1ZYue4zsG0E7W_fgkrGEX-t04l60FA-3GTOArQrFIGq00hiu10XybQxEUlFx2ZnVCuwTI9MrBpNBsyrx01PsAbCiu4IW79QQNZiWvyQ_Fudp4S0_qRRY_KSIDcZ-dyHV9itBxBdFeguVV0dZN5Dbg","expires_in":315360000,"refresh_expires_in":1800,"refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIwNTI3Mzc3Yi02NDRkLTQwN2UtODJkOS0xODg5MzhmOTdjMjcifQ.eyJleHAiOjE3MjM4MTY0NDIsImlhdCI6MTcyMzgxNDY0MiwianRpIjoiOTVjOWI0ZjYtMzVhZS00MTFkLWE5MzctODIwMjk3MWFkMmM1IiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmJlbi1pbnQubG9jYWwvcmVhbG1zL0JFTklOLVNFIiwiYXVkIjoiaHR0cHM6Ly9hdXRoLmJlbi1pbnQubG9jYWwvcmVhbG1zL0JFTklOLVNFIiwic3ViIjoiOGI3NGI4NzgtZmI0Yi00YjI0LWFkODQtOGJkMDExMjhkMjQ1IiwidHlwIjoiUmVmcmVzaCIsImF6cCI6Ik9QRU5TSSIsInNlc3Npb25fc3RhdGUiOiI2M2M3OWFhYy1kYWI0LTRiZGYtOGM5MS02ODA2MjYyY2VhYTEiLCJzY29wZSI6InByb2ZpbGUgZW1haWwgc2ltLnN0dWIiLCJzaWQiOiI2M2M3OWFhYy1kYWI0LTRiZGYtOGM5MS02ODA2MjYyY2VhYTEifQ.CA-4HqhIYwQvEwPfzRY9YgVslBasqDY5L2pjF5Fcm20' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{
+    "typeDocument": "PPO",
+    "typeDemande": "1",
+    "ancienDocument": null,
+    "addresses": [
+        {
+        "adresse": "Cotonou, akpakpa",
+        "pays": "BEN"
+        }
+    ],
+    "relatedPersons": {
+        "father": {
+        "nom": "fathers name",
+        "prenoms": "fathers name"
+        },
+        "mother": {
+        "nom": "mothers name",
+        "prenoms": "$data.filiation.prenomsmere"
+        },
+        "partner": {
+        "nom": "$data.partner.lastName",
+        "prenoms": "$data.partner.firstName",
+        "nationalite": "BEN",
+        "sexe": "F",
+        "dateNaissance": "2000-10-10",
+        "paysNaissance": "BEN"
+        }
+    },
+    "employment": {
+        "profession": "$data.identity.function"
+    },
+    "biographic": {
+        "npi": "5084011600",
+        "nom": "$data.identity.lastName",
+        "prenoms": "$data.identity.firstName",
+        "nomEpouse": "nom",
+        "dateNaissance": "2000-10-20",
+        "sexe": "M",
+        "villeNaissance": "Cot",
+        "paysNaissance": "BEN",
+        "nationalite": "BEN",
+        "situationMatrimoniale": "C"
+    },
+    "enrolmentSpecData": {
+        "teint": "NOIR",
+        "taille": "67",
+        "yeux": "MAR",
+        "cheveux": "NOIR",
+        "email": "test@email.com",
+        "tel": "12345678",
+        "acquisitionNationalite": "NAI"
+    }
+  }'
+
